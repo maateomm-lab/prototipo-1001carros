@@ -616,3 +616,12 @@ details.plegable > summary + * { margin-top: 12px; }
 .tabla.col-fija thead th:nth-child(1), .tabla.col-fija thead th:nth-child(2) { z-index: 3; }
 .tabla.col-fija tbody tr.clic:hover td:nth-child(1), .tabla.col-fija tbody tr.clic:hover td:nth-child(2) { background: var(--lav); }
 @media (max-width: 640px) { .tabla.col-fija td:nth-child(2) { min-width: 150px; max-width: 170px; white-space: normal; } }
+
+/* ---------- v8: retroalimentación del Entregable 2 ---------- */
+.side-nav a i { display: inline-flex; align-items: center; justify-content: center; }
+.side-nav a i svg, .icon-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.leyenda-obj { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin: 4px 0 0; font-size: 13px; color: var(--tx-2); }
+.leyenda-obj span { display: inline-flex; align-items: center; gap: 6px; }
+.leyenda-obj i { width: 18px; height: 5px; border-radius: 99px; background: var(--tx-3); }
+.leyenda-obj i.ok { background: var(--ok); } .leyenda-obj i.cerca { background: var(--warn); } .leyenda-obj i.lejos { background: var(--bad); }
+.leyenda-obj em { font-style: normal; color: var(--tx-3); }

@@ -169,7 +169,7 @@ async function cargarUsuarios() {
         <button class="btn btn-ghost btn-mini u-clave">Nueva contraseña</button>
         ${u.usuario === YO.usuario ? "" : `<button class="btn btn-ghost btn-mini u-activo">${u.activo ? "Desactivar" : "Activar"}</button>`}
       </td></tr>`).join("");
-  } catch (e) { toast("⚠️ " + esc(e.message)); }
+  } catch (e) { toast(esc(e.message)); }
 }
 
 $("#u-tabla").addEventListener("click", async e => {
@@ -187,13 +187,13 @@ $("#u-tabla").addEventListener("click", async e => {
       await api(`/api/usuarios/${encodeURIComponent(u)}`, { activo: activar });
       cargarUsuarios();
     }
-  } catch (err) { toast("⚠️ " + esc(err.message)); }
+  } catch (err) { toast(esc(err.message)); }
 });
 $("#u-tabla").addEventListener("change", async e => {
   if (!e.target.classList.contains("u-rol")) return;
   const u = e.target.closest("tr").dataset.u;
   try { await api(`/api/usuarios/${encodeURIComponent(u)}`, { rol: e.target.value }); toast(`Rol de ${esc(u)} actualizado`); }
-  catch (err) { toast("⚠️ " + esc(err.message)); cargarUsuarios(); }
+  catch (err) { toast(esc(err.message)); cargarUsuarios(); }
 });
 
 $("#f-usuario").addEventListener("submit", async e => {
@@ -245,7 +245,7 @@ async function cargarInventario() {
     $("#lista-agencias").innerHTML = r.agencias.map(a => `<option value="${esc(a)}">`).join("");
     inv.filas = r.unidades.filter(u => est !== "activas" || !vendida(u));
     pintarInventario();
-  } catch (e) { $("#inv-sub").textContent = ""; toast("⚠️ " + esc(e.message)); }
+  } catch (e) { $("#inv-sub").textContent = ""; toast(esc(e.message)); }
 }
 
 const ORDEN_SEM = { rojo: 0, naranja: 1, amarillo: 2, verde: 3 };
@@ -482,7 +482,7 @@ async function cargarCalculadora(id) {
   cargarPartir();
   if (id) {
     try { detU = await api("/api/calculadora", { unidad_id: +id }); }
-    catch (e) { toast("⚠️ " + esc(e.message)); location.hash = "#/inventario"; return; }
+    catch (e) { toast(esc(e.message)); location.hash = "#/inventario"; return; }
     cal.unidadId = +id; cal.anuncio = null; cal.listo = true;
     $("#c-partir").value = "u:" + id; error($("#c-err"), "");
     llenarDesdeUnidad(detU); det = detU; pintarCalc();
@@ -561,7 +561,7 @@ function pintarCalc() {
       <div><small>Costo acumulado a la venta</small><b>${usdE(e.costo_acumulado)}</b></div>
       <div><small>Utilidad real</small><b class="${e.utilidad >= 0 ? "up" : "down"}">${usdE(e.utilidad)}</b></div></div>
       <p class="hint">Último precio publicado: ${usdE(u.precio_publicado)} (${dif >= 0 ? "vendió " + usdE(dif) + " sobre" : "descuento de " + usdE(-dif) + " frente a"} lo publicado).</p>
-      <div class="row-btns"><button class="btn btn-ghost" type="button" id="uv-estado">Cambiar estado</button><button class="btn btn-ghost" type="button" id="uv-editar">✎ Editar datos</button></div>`;
+      <div class="row-btns"><button class="btn btn-ghost" type="button" id="uv-estado">Cambiar estado</button><button class="btn btn-ghost" type="button" id="uv-editar">Editar datos</button></div>`;
     return;
   }
   const c = det.calc, p = det.parametros, esc_ = c.escalera.find(x => x.actual);
@@ -794,7 +794,7 @@ $("#un-aplicar").addEventListener("click", async () => {
   try {
     await api(`/api/inventario/${detU.unidad.id}/precio`, { aplicar_sugerido: true });
     await recargarUnidad(); toast(`Precio de revisión registrado: ${usdE(detU.unidad.precio_publicado)}`);
-  } catch (err) { toast("⚠️ " + esc(err.message)); }
+  } catch (err) { toast(esc(err.message)); }
   finally { b.disabled = false; }
 });
 $("#un-confirmar").addEventListener("click", async () => {          // confirmar revisión: mantener el precio publicado (con motivo si no está dentro de la banda)
@@ -807,7 +807,7 @@ $("#un-confirmar").addEventListener("click", async () => {          // confirmar
   try {
     await api(`/api/inventario/${detU.unidad.id}/precio`, { mantener: true, motivo: "Revisión confirmada: el precio publicado está dentro de la banda" });
     await recargarUnidad(); toast("Revisión confirmada");
-  } catch (err) { toast("⚠️ " + esc(err.message)); }
+  } catch (err) { toast(esc(err.message)); }
 });
 
 function avisoPrecio() {
@@ -889,7 +889,7 @@ const fmtObj = (o, v) => v == null ? "–" : o.formato === "dias" ? v.toFixed(0)
 const EST_OBJ = { ok: "Meta cumplida", cerca: "Cerca de la meta", lejos: "Lejos de la meta" };
 async function cargarTablero() {
   let r;
-  try { r = await api("/api/tablero"); } catch (e) { return toast("⚠️ " + esc(e.message)); }
+  try { r = await api("/api/tablero"); } catch (e) { return toast(esc(e.message)); }
 
   // A. ¿vamos a cumplir las metas? Tres grupos, uno por objetivo específico de la tesis
   const O = Object.fromEntries(r.objetivos.map(o => [o.clave, o]));
@@ -913,7 +913,7 @@ async function cargarTablero() {
        + tarjeta(O.capital, `<div class="obj-det">Valores al año. Unidades rescatadas del año 1: ${O.capital.meta_unidades.toFixed(0)}.</div>`),
   };
   $("#t-obj").innerHTML = r.grupos.map(g => `<section class="obj-grupo">
-    <div class="obj-grupo-head"><span class="obj-num">${g.grupo}</span><div><h4>Objetivo ${g.grupo} · ${esc(g.titulo)} <small>(${esc(g.plazo)})</small></h4><p>${esc(g.texto)}</p></div></div>
+    <div class="obj-grupo-head"><span class="obj-num">${g.grupo}</span><div><h4 title="${esc(g.texto)}">Objetivo ${g.grupo} · ${esc(g.titulo)} <small>(${esc(g.plazo)})</small></h4></div></div>
     <div class="obj-grid g${g.grupo}">${cuerpo[g.grupo]}</div>
     ${g.grupo === 3 ? `<p class="obj-2030">${esc(ben.nota_2030)}</p>` : ""}</section>`).join("");
 
@@ -978,7 +978,7 @@ document.querySelector('[data-vista="tablero"]').addEventListener("click", async
   if (b) {
     b.disabled = true;
     try { await api(`/api/inventario/${b.dataset.aplicar}/precio`, { aplicar_sugerido: true }); toast("Revisión registrada"); cargarTablero(); }
-    catch (err) { toast("⚠️ " + esc(err.message)); b.disabled = false; }
+    catch (err) { toast(esc(err.message)); b.disabled = false; }
     return;
   }
   if (mt) {
@@ -989,7 +989,7 @@ document.querySelector('[data-vista="tablero"]').addEventListener("click", async
   if (ap) {
     ap.disabled = true;
     try { await api(`/api/precios/${ap.dataset.aprobar || ap.dataset.rechazar}/aprobar`, { aprobar: !!ap.dataset.aprobar }); toast(ap.dataset.aprobar ? "Excepción aprobada" : "Excepción rechazada"); cargarTablero(); }
-    catch (err) { toast("⚠️ " + esc(err.message)); ap.disabled = false; }
+    catch (err) { toast(esc(err.message)); ap.disabled = false; }
     return;
   }
   const tr = e.target.closest("tr[data-id]"); if (tr) location.hash = "#/calculadora/" + tr.dataset.id;
@@ -1105,7 +1105,7 @@ async function cargarParametros() {
     sel.innerHTML = l.unidades.map(u => `<option value="${u.id}">${esc(nombreVeh(u))} · ${u.dias} d</option>`).join("") || `<option value="">No hay unidades en piso</option>`;
     if (cur) sel.value = cur;
     $("#par-ejemplo").innerHTML = "";
-  } catch (e) { toast("⚠️ " + esc(e.message)); }
+  } catch (e) { toast(esc(e.message)); }
 }
 
 async function simularParametros(guardar) {
@@ -1138,7 +1138,7 @@ function armarPruebas(r) {
   $$(".escala", f).forEach(d => d.innerHTML = [1, 2, 3, 4, 5].map(n => `<label><input type="radio" name="${d.dataset.n}" value="${n}"><span>${n}</span></label>`).join(""));
 }
 async function cargarPruebas() {
-  try { PR = await api("/api/pruebas"); } catch (e) { return toast("⚠️ " + esc(e.message)); }
+  try { PR = await api("/api/pruebas"); } catch (e) { return toast(esc(e.message)); }
   armarPruebas(PR);
   $("#pr-ver").textContent = `Versión del prototipo: ${PR.version}. La fecha se guarda sola.`;
   // selector de carros del inventario (con el precio sugerido de hoy para llenarlo solo)
@@ -1183,7 +1183,7 @@ $("#pr-tabla").addEventListener("click", async e => {
   const b = e.target.closest("[data-borrar-prueba]"); if (!b) return;
   if (!confirm("¿Borrar esta prueba? No se puede deshacer.")) return;
   try { await api(`/api/pruebas/${b.dataset.borrarPrueba}/borrar`, {}); toast("Prueba borrada"); cargarPruebas(); }
-  catch (err) { toast("⚠️ " + esc(err.message)); }
+  catch (err) { toast(esc(err.message)); }
 });
 
 // ================================================================== NOTA PARA EL COMITÉ (plantilla, sin servicios externos)
